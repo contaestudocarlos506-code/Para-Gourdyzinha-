@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Gourdyzinha 💜💚</title>
+<style>
+:root{--purple:#7136a8;--deep:#241038;--green:#8ee6a1;--mint:#c8ffd2;--white:#fff9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);background:radial-gradient(circle at 15% 10%,#563078 0,transparent 35%),linear-gradient(145deg,#170d26,#253b2c);overflow-x:hidden}
+main{width:min(900px,92%);margin:auto;padding:34px 0 60px}
+.hero,.panel{background:#ffffff12;border:1px solid #ffffff2c;backdrop-filter:blur(10px);border-radius:24px;padding:25px;margin:18px 0;box-shadow:0 14px 40px #0003}
+.hero{text-align:center;padding:42px 22px}
+h1{font-size:clamp(2.1rem,8vw,4rem);margin:0;color:var(--mint)}
+h2{color:var(--green);margin-top:0}
+p{line-height:1.7}
+.sub{color:#e8d9f7}
+button{border:0;border-radius:999px;padding:12px 19px;background:var(--green);color:#183022;font-weight:800;font-size:1rem;cursor:pointer;margin:5px}
+button.secondary{background:#a879d2;color:white}
+button:focus{outline:3px solid white;outline-offset:3px}
+.secret{display:none;margin-top:15px;padding:15px;border-radius:16px;background:#160e25aa;border:1px dashed var(--green)}
+.meter{font-size:clamp(1.5rem,6vw,2.6rem);font-weight:900;color:var(--mint);text-align:center;margin:18px}
+.track{height:15px;background:#ffffff24;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:1%;background:linear-gradient(90deg,#9a64d2,var(--green));transition:width .15s}
+.stickers{font-size:2.2rem;letter-spacing:8px;text-align:center}
+footer{text-align:center;color:#d6c5e5;font-size:.9rem;margin-top:30px}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 6s linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="stickers">🌙 🍀 💜 🐸 ✨</div>
+  <p class="sub">UM PRESENTINHO FEITO COM CARINHO</p>
+  <h1>Para Gourdyzinha</h1>
+  <p class="sub">Tem uma coisinha especial esperando por você...</p>
+  <button onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Abrir minha cartinha 💌</button>
+</section>
+
+<section class="panel" id="carta">
+  <h2>Uma cartinha para você 💜</h2>
+  <p>Gourdyzinha, eu queria deixar registrado o quanto foi bom ter conhecido você. Talvez antes a gente nem conversasse tanto, mas, com o tempo, você se tornou alguém muito especial.</p>
+  <p>Conhecer você foi uma daquelas coisas boas que acontecem sem a gente esperar. Gosto das nossas conversas, dos momentos que compartilhamos e até das pequenas coisas que talvez pareçam simples, mas que conseguem deixar meu dia melhor.</p>
+  <p>Não quero que você sinta pressão para demonstrar nada de um jeito específico. Cada pessoa tem seu próprio jeito, e o seu também é importante. Só quero que saiba que gosto muito de ter você por perto e que espero continuar criando lembranças legais com você.</p>
+  <p>Obrigado por ser essa pessoa tão especial. Você merece muitos motivos para sorrir. 💚</p>
+  <p style="text-align:right;color:var(--mint);font-weight:bold">Com carinho, alguém que gosta muito de você. 💜</p>
+</section>
+
+<section class="panel">
+  <h2>Uma mensagem secreta 🔐</h2>
+  <p>Tem uma mensagem escondidinha. Toque para descobrir!</p>
+  <button class="secondary" onclick="reveal()">Desbloquear mensagem ✨</button>
+  <div class="secret" id="secret">Se eu pudesse escolher uma parte boa dos meus dias, conhecer você estaria entre elas. Nunca se esqueça do quanto você é especial. 💜💚</div>
+</section>
+
+<section class="panel">
+  <h2>Meu carinho por você em porcentagem 💚</h2>
+  <div class="meter" id="percent">1% I LOVE YOU</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <p style="text-align:center"><button onclick="countUp()">Aumentar até 100% 💜</button></p>
+  <p class="sub" style="text-align:center">Aviso: nem 100% parece suficiente para dizer o quanto você é especial!</p>
+</section>
+
+
+
+<section class="panel">
+  <h2>Um cantinho de coisas fofas 🌱</h2>
+  <div class="stickers">🐸 💜 🌷 🍀 🐻‍❄️ 🌙 ✨ 💚</div>
+  <p style="text-align:center">Que nunca faltem motivos para sorrir, conversar e criar novas lembranças.</p>
+</section>
+<footer>Feito especialmente para Gourdyzinha • 💜 + 💚</footer>
+</main>
+<script>
+let n=1;
+function countUp(){if(n<100)n++;document.getElementById('percent').textContent=n+'% I LOVE YOU';document.getElementById('fill').style.width=n+'%';if(n===100)document.getElementById('percent').textContent='100% I LOVE YOU 💜💚';}
+function reveal(){document.getElementById('secret').style.display='block';}
+setInterval(()=>{let e=document.createElement('div');e.className='heart';e.textContent=Math.random()>.5?'💜':'💚';e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),6100)},900);
+</script>
+</body>
+</html>
